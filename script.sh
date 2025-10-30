@@ -2,7 +2,8 @@
 mkdir logs &>/dev/null
 cd logs
 touch curl.txt
-touch wget.txt
+touch wget-auth.txt
+touch wget-clone.txt
 touch regex0.txt
 touch regex1.txt
 touch regex2.txt
@@ -25,7 +26,6 @@ if [ ! -f "./wget.exe" ]; then
 fi
 
 # Return to root directory
-echo "Dependencies installed!"
 cd ..
 
 
@@ -42,7 +42,7 @@ cd sites
 
 # Clone website
 echo "Cloning $1..."
-../dependencies/wget.exe --recursive --page-requisites --adjust-extension --span-hosts -e robots=off --convert-links --restrict-file-names=windows --domains $1 --no-parent $1 &>../logs/wget.txt
+../dependencies/wget.exe --load-cookies ../dependencies/cookies.txt --recursive --page-requisites --adjust-extension --span-hosts -e robots=off --convert-links --restrict-file-names=windows --domains $1 --no-parent $1 &>../logs/wget-clone.txt
 
 # Convert urls to local
 echo "Converting URLS..."
@@ -55,4 +55,5 @@ find ./$1 -name ".{txt,html,css,js}" -type f -exec sed -i 's/https:\/\/www\.$1/\
 find ./$1 -name ".{txt,html,css,js}" -type f -exec sed -i 's/\.\./\./g' {} + &>../logs/regex6.txt
 
 cd ..
+rm .dependencies/cookies.txt &>/dev/null
 echo "Done!"
